@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#12284b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Great+Vibes&family=Poppins:wght@500;700;800&family=Montserrat:wght@500;700;800&family=Lora:ital,wght@0,500;0,700;1,500&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Lora:ital,wght@0,500;0,700;1,500&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -32,7 +32,8 @@
   .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
   header.hero{text-align:center;padding:16px 6px 6px}
   header.hero .kicker{letter-spacing:.28em;font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase}
-  header.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,52px);margin:6px 0 8px;color:var(--navy)}
+  header.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,52px);margin:6px 0 8px;color:var(--navy);letter-spacing:.01em}
+  header.hero h1::after{content:"";display:block;width:76px;height:3px;background:linear-gradient(90deg,var(--gold2),var(--gold));margin:12px auto 0;border-radius:2px}
   header.hero p{margin:0 auto;max-width:680px;font-size:16.5px;line-height:1.5;color:var(--muted)}
   .badge{display:inline-block;margin-top:12px;background:var(--navy);color:#ffe9a8;border:1px solid var(--gold);
     padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px}
@@ -78,11 +79,13 @@
   .countbox b{color:var(--gold2);font-size:20px}
   .countbox .small{font-size:12.5px;color:#c8d2e2}
   .previewwrap{position:sticky;top:14px}
+  .previewwrap .panel{border-top:3px solid var(--gold)}
   @media(max-width:920px){.previewwrap{position:static}}
   canvas#cert{width:100%;height:auto;border-radius:8px;box-shadow:0 14px 40px rgba(11,26,51,.28);background:#fff;display:block}
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
   .gitem{cursor:pointer;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#fff;
-    box-shadow:0 4px 14px rgba(18,40,75,.12)}
+    box-shadow:0 4px 14px rgba(18,40,75,.12);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .gitem:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,40,75,.20)}
   .gitem.active{border-color:var(--gold)}
   .gitem canvas{width:100%;height:auto;display:block}
   .gitem .cap{font-size:11.5px;font-weight:700;color:var(--navy);text-align:center;padding:5px 4px;background:#fffdf7}
@@ -397,33 +400,34 @@ const CATEGORIES = [
   {id:"training", name:"Training", icon:"\u{1F4DA}", title:"Certificate of Completion",
    body:"for successfully completing the training programme and meeting all the required learning outcomes."}
 ];
-/* Each category gets accent-tinted variants of every palette -> category-aware designs */
+/* Each palette carries a dedicated deep gold used for frames, dividers and the
+   seal, so every design reads premium whatever its accent colour is. */
 const PALETTES = [
-  {name:"Royal Navy & Gold",   bg:"#fbf7ec", ink:"#12284b", accent:"#c9a227", soft:"#e9dfc2"},
-  {name:"Emerald & Cream",     bg:"#f7fbf2", ink:"#14532d", accent:"#2f9e5f", soft:"#d8ecd2"},
-  {name:"Burgundy & Ivory",    bg:"#fdf6f4", ink:"#5b1220", accent:"#a52a3a", soft:"#eed3d3"},
-  {name:"Charcoal & Silver",   bg:"#f6f6f7", ink:"#23272e", accent:"#7d8590", soft:"#dcdfe3"},
-  {name:"Teal & Sand",         bg:"#f4faf8", ink:"#0f4c4c", accent:"#159a8c", soft:"#cfe8e2"},
-  {name:"Violet & Lilac",      bg:"#f8f5fd", ink:"#3b1d6e", accent:"#7c4dff", soft:"#ddd0f5"},
-  {name:"Sunset Amber",        bg:"#fff8ef", ink:"#6b3410", accent:"#e07b24", soft:"#f5ddba"},
-  {name:"Midnight Blue",       bg:"#f2f5fc", ink:"#0b2545", accent:"#2e6fd8", soft:"#c9d9f2"}
+  {name:"Royal Navy & Gold",   bg:"#fbf7ec", ink:"#12284b", accent:"#a8842a", soft:"#e9dcba", gold:"#b08d2e"},
+  {name:"Emerald & Gold",      bg:"#f6fbf1", ink:"#0f3d24", accent:"#2f7d4f", soft:"#d5e8cd", gold:"#b08d2e"},
+  {name:"Burgundy & Gold",     bg:"#fdf6f3", ink:"#57101f", accent:"#a52a3a", soft:"#eed2cd", gold:"#b08d2e"},
+  {name:"Charcoal & Gold",     bg:"#f7f6f4", ink:"#1f2126", accent:"#8a6d1f", soft:"#ddd8cf", gold:"#b08d2e"},
+  {name:"Teal & Brass",        bg:"#f3faf8", ink:"#0c3f3d", accent:"#128577", soft:"#cde6df", gold:"#b08d2e"},
+  {name:"Midnight Sapphire",   bg:"#f1f4fb", ink:"#0b2545", accent:"#2e6fd8", soft:"#c7d6ee", gold:"#b08d2e"},
+  {name:"Rosewood & Cream",    bg:"#fdf7f2", ink:"#4a1f1a", accent:"#b06a2e", soft:"#eed9c8", gold:"#b08d2e"},
+  {name:"Forest & Brass",      bg:"#f6f8f2", ink:"#1e3a24", accent:"#4a7a3a", soft:"#d3e0c8", gold:"#b08d2e"}
 ];
 const FRAMES = [
-  {name:"Double Gold Rule"}, {name:"Corner Flourish"}, {name:"Classic Single Rule"},
-  {name:"Laurel Wreath"}, {name:"Geometric Diamond"}, {name:"Wave Ribbon"}
+  {name:"Triple Gold Rule"}, {name:"Ornamental Corners"}, {name:"Classic Double Rule"},
+  {name:"Laurel Wreath"}, {name:"Art Deco Diamond"}, {name:"Ribbon & Scroll"}
 ];
 const LAYOUTS = [
   {name:"Classic Centred"}, {name:"Modern Left-Aligned"}, {name:"Banner Header"}, {name:"Minimal Elegant"}
 ];
 const FONTS = [
-  {name:"Playfair Serif", title:"'Playfair Display', Georgia, serif", name_font:"'Great Vibes', cursive", body:"Georgia, serif"},
-  {name:"Cinzel Regal", title:"'Cinzel', Georgia, serif", name_font:"'Playfair Display', Georgia, serif", body:"'Lora', Georgia, serif"},
+  {name:"Cormorant Royal", title:"'Cormorant Garamond', Georgia, serif", name_font:"'Great Vibes', cursive", body:"'Cormorant Garamond', Georgia, serif"},
+  {name:"Cinzel Regal", title:"'Cinzel', Georgia, serif", name_font:"'Pinyon Script', cursive", body:"'EB Garamond', Georgia, serif"},
+  {name:"Marcellus Classic", title:"'Marcellus', Georgia, serif", name_font:"'Great Vibes', cursive", body:"'EB Garamond', Georgia, serif"},
   {name:"Modern Sans", title:"'Poppins', Arial, sans-serif", name_font:"'Montserrat', Arial, sans-serif", body:"'Poppins', Arial, sans-serif"},
-  {name:"Tech Mono Accent", title:"'Space Grotesk', Arial, sans-serif", name_font:"'Space Grotesk', Arial, sans-serif", body:"'IBM Plex Mono', monospace"},
-  {name:"Lora Book", title:"'Lora', Georgia, serif", name_font:"'Great Vibes', cursive", body:"'Lora', Georgia, serif"}
+  {name:"Libre Baskerville", title:"'Libre Baskerville', Georgia, serif", name_font:"'Pinyon Script', cursive", body:"'Libre Baskerville', Georgia, serif"}
 ];
 const TEXTURES = [
-  {name:"Plain"}, {name:"Subtle Dots"}, {name:"Diagonal Lines"}, {name:"Radial Glow"}
+  {name:"Plain"}, {name:"Fine Dot Grid"}, {name:"Guilloché Lines"}, {name:"Soft Vignette"}
 ];
 function designsPerCategory(){ return PALETTES.length*FRAMES.length*LAYOUTS.length*FONTS.length*TEXTURES.length; }
 
@@ -485,31 +489,74 @@ function roundRectPath(ctx,x,y,w,h,r){
   ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
   ctx.closePath();
 }
+/* ---- premium ornament helpers (canvas-drawn, no emoji) ---- */
+function drawDiamond(ctx,x,y,r,color){
+  ctx.save(); ctx.fillStyle=color;
+  ctx.beginPath(); ctx.moveTo(x,y-r); ctx.lineTo(x+r,y); ctx.lineTo(x,y+r); ctx.lineTo(x-r,y); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+/* Letterspaced text: canvas has no reliable letter-spacing, so draw glyph by glyph.
+   align: "center" (x is the centre) or "left" (x is the left edge). Returns total width. */
+function fillTextSpaced(ctx,text,x,y,spacing,align){
+  const chars=[...text]; const widths=chars.map(ch=>ctx.measureText(ch).width);
+  const total=widths.reduce((a,b)=>a+b,0)+spacing*(chars.length-1);
+  let cx = align==="left" ? x : x-total/2;
+  const prevAlign=ctx.textAlign; ctx.textAlign="left";
+  chars.forEach((ch,i)=>{ ctx.fillText(ch,cx,y); cx+=widths[i]+spacing; });
+  ctx.textAlign=prevAlign; return total;
+}
+function measureSpaced(ctx,text,spacing){
+  return [...text].reduce((a,ch)=>a+ctx.measureText(ch).width,0)+spacing*(text.length-1);
+}
+/* Classic certificate divider: hairline — diamond — hairline. */
+function drawDivider(ctx,cx,y,halfW,pal){
+  const g=pal.gold||pal.accent;
+  ctx.save(); ctx.strokeStyle=g; ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.moveTo(cx-halfW,y); ctx.lineTo(cx-16,y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+16,y); ctx.lineTo(cx+halfW,y); ctx.stroke();
+  drawDiamond(ctx,cx,y,7,g);
+  drawDiamond(ctx,cx-24,y,3.5,g); drawDiamond(ctx,cx+24,y,3.5,g);
+  ctx.restore();
+}
+/* A small laurel sprig: stem + angled leaves. flip mirrors it horizontally. */
+function drawLaurelSprig(ctx,x,y,len,pal,flip){
+  const dir=flip?-1:1;
+  ctx.save(); ctx.strokeStyle=pal.gold||pal.accent; ctx.fillStyle=pal.gold||pal.accent;
+  ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(x,y);
+  ctx.quadraticCurveTo(x+dir*len*0.5,y-6,x+dir*len,y); ctx.stroke();
+  for(let i=0;i<4;i++){
+    const t=i/3, lx=x+dir*len*t, ly=y-4-10*Math.sin(t*Math.PI);
+    ctx.beginPath(); ctx.ellipse(lx,ly,11,4.5,dir*(-0.55+0.25*t),0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(lx,ly+9,10,4.2,dir*(0.55-0.25*t),0,7); ctx.fill();
+  }
+  ctx.restore();
+}
 function drawPositionPill(ctx, x, y, align, text, pal){
   const label = text.toUpperCase();
+  const gold = pal.gold||pal.accent;
   ctx.save();
-  ctx.font = "700 20px 'Poppins', Arial, sans-serif";
-  const tw = ctx.measureText(label).width;
-  const ph = 38, pw = tw + 64;
+  ctx.font = "700 19px 'Poppins', Arial, sans-serif";
+  const tw = measureSpaced(ctx,label,2.5);
+  const ph = 40, pw = tw + 78;
   const px = align === "left" ? x : x - pw/2;
-  /* ribbon tails */
-  ctx.fillStyle = pal.ink; ctx.globalAlpha = 0.85;
+  /* ribbon tails in deep gold */
+  ctx.fillStyle = gold; ctx.globalAlpha = 0.9;
   ctx.beginPath();
-  ctx.moveTo(px+6, y+8); ctx.lineTo(px-12, y+ph/2); ctx.lineTo(px+6, y+ph-8); ctx.closePath(); ctx.fill();
+  ctx.moveTo(px+8, y+9); ctx.lineTo(px-14, y+ph/2); ctx.lineTo(px+8, y+ph-9); ctx.closePath(); ctx.fill();
   ctx.beginPath();
-  ctx.moveTo(px+pw-6, y+8); ctx.lineTo(px+pw+12, y+ph/2); ctx.lineTo(px+pw-6, y+ph-8); ctx.closePath(); ctx.fill();
+  ctx.moveTo(px+pw-8, y+9); ctx.lineTo(px+pw+14, y+ph/2); ctx.lineTo(px+pw-8, y+ph-9); ctx.closePath(); ctx.fill();
   ctx.globalAlpha = 1;
-  /* pill */
-  roundRectPath(ctx, px, y, pw, ph, ph/2);
-  ctx.fillStyle = pal.accent; ctx.fill();
-  ctx.strokeStyle = pal.ink; ctx.globalAlpha = 0.25; ctx.lineWidth = 1.2; ctx.stroke(); ctx.globalAlpha = 1;
-  /* stars + label */
-  ctx.fillStyle = pal.bg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  /* pill: deep ink fill, gold border, paper-coloured label */
+  ctx.beginPath(); roundRectPath(ctx, px, y, pw, ph, ph/2);
+  ctx.fillStyle = pal.ink; ctx.fill();
+  ctx.strokeStyle = gold; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = gold; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.font = "15px Arial";
-  ctx.fillText("\u2605", px+20, y+ph/2+1);
-  ctx.fillText("\u2605", px+pw-20, y+ph/2+1);
-  ctx.font = "700 20px 'Poppins', Arial, sans-serif";
-  ctx.fillText(label, px+pw/2, y+ph/2+1);
+  ctx.fillText("\u2605", px+22, y+ph/2+1);
+  ctx.fillText("\u2605", px+pw-22, y+ph/2+1);
+  ctx.fillStyle = pal.bg;
+  ctx.font = "700 19px 'Poppins', Arial, sans-serif";
+  fillTextSpaced(ctx, label, px+pw/2, y+ph/2+1, 2.5, "center");
   ctx.restore(); ctx.textBaseline = "alphabetic";
 }
 function drawSignatures(ctx, W, footY, pal, inner, left){
@@ -559,14 +606,26 @@ function drawCert(ctx, W, H, forExport, ovr){
     if(state.bgFade > 0){ ctx.save(); ctx.globalAlpha = state.bgFade; ctx.fillStyle = "#ffffff";
       ctx.fillRect(0,0,W,H); ctx.restore(); }
   }
-  else if(state.texture===1){ ctx.fillStyle = pal.soft;
-    for(let x=26;x<W;x+=44) for(let y=26;y<H;y+=44){ ctx.beginPath(); ctx.arc(x,y,2.2,0,7); ctx.fill(); } }
-  else if(state.texture===2){ ctx.strokeStyle = pal.soft; ctx.lineWidth=1;
-    for(let i=-H;i<W;i+=34){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+H,H); ctx.stroke(); } }
-  else if(state.texture===3){ const g = ctx.createRadialGradient(cx,H*0.42,60,cx,H*0.42,W*0.62);
-    g.addColorStop(0,pal.soft); g.addColorStop(1,pal.bg); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
-  /* category accent band at very top */
-  ctx.fillStyle = pal.accent; ctx.fillRect(0,0,W,10);
+  else if(state.texture===1){ ctx.save(); ctx.globalAlpha=0.55; ctx.fillStyle = pal.soft;
+    for(let x=30;x<W;x+=36) for(let y=30;y<H;y+=36){ ctx.beginPath(); ctx.arc(x,y,1.6,0,7); ctx.fill(); }
+    ctx.restore(); }
+  else if(state.texture===2){ /* fine guilloché: two diagonal crosshatch families at very low contrast */
+    ctx.save(); ctx.globalAlpha=0.5; ctx.strokeStyle = pal.soft; ctx.lineWidth=1;
+    for(let i=-H;i<W;i+=26){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+H,H); ctx.stroke(); }
+    ctx.globalAlpha=0.35;
+    for(let i=0;i<W+H;i+=26){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i-H,H); ctx.stroke(); }
+    ctx.restore(); }
+  else if(state.texture===3){ /* soft vignette: central glow + gently darkened edges */
+    const g = ctx.createRadialGradient(cx,H*0.42,60,cx,H*0.42,W*0.62);
+    g.addColorStop(0,pal.soft); g.addColorStop(1,pal.bg); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    const v = ctx.createRadialGradient(cx,H/2,H*0.42,cx,H/2,W*0.72);
+    v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(18,40,75,0.07)");
+    ctx.fillStyle=v; ctx.fillRect(0,0,W,H); }
+  /* top band: deep ink with a gold hairline — skipped in the Minimal Elegant layout */
+  if(state.layout!==3){
+    ctx.fillStyle = pal.ink; ctx.fillRect(0,0,W,8);
+    ctx.fillStyle = pal.gold||pal.accent; ctx.fillRect(0,8,W,3);
+  }
   /* background logo / watermark — centred, behind the frame and all content */
   if(state.wm){
     ctx.save(); ctx.globalAlpha = state.wmOpacity;
@@ -597,32 +656,55 @@ function drawCert(ctx, W, H, forExport, ovr){
     if(logos.length===0) topY += 104;
   }
   const left = state.layout===1; /* left-aligned layout */
+  const minimal = state.layout===3; /* Minimal Elegant: airier, smaller display type, no top band */
   const tx = left? inner+56 : cx; const align = left? "left":"center";
-  /* category eyebrow */
-  ctx.fillStyle = pal.accent; ctx.font = "700 21px 'Poppins', Arial, sans-serif"; ctx.textAlign=align;
-  ctx.fillText((cat.icon+"  "+cat.name.toUpperCase()+"  "+cat.icon), tx, topY+34);
-  /* title */
-  ctx.fillStyle = pal.ink; ctx.font = "800 58px "+fnt.title; ctx.textAlign=align;
-  if(state.layout===2){ ctx.fillStyle = pal.accent; ctx.fillRect(left?inner:inner, topY+52, W-inner*2, 3); ctx.fillStyle=pal.ink; }
-  ctx.fillText(cat.title.toUpperCase(), tx, topY+112);
-  /* presented to */
-  ctx.fillStyle = "#5b6675"; ctx.font = "italic 500 24px Georgia, serif"; ctx.textAlign=align;
-  ctx.fillText("This certificate is proudly presented to", tx, topY+168);
-  /* recipient */
+  const gold = pal.gold||pal.accent;
+  /* category eyebrow — letterspaced small caps flanked by gold diamonds */
+  const eyebrow = cat.name.toUpperCase();
+  ctx.fillStyle = pal.accent; ctx.font = "700 20px 'Poppins', Arial, sans-serif"; ctx.textAlign=align;
+  const ew = measureSpaced(ctx, eyebrow, 5);
+  const ex0 = left ? tx : tx - ew/2, ex1 = left ? tx + ew : tx + ew/2;
+  fillTextSpaced(ctx, eyebrow, tx, topY+34, 5, align);
+  drawDiamond(ctx, ex0-26, topY+27, 5, gold); drawDiamond(ctx, ex1+26, topY+27, 5, gold);
+  /* title — Banner Header gets a real ink band with a gold title; Minimal gets smaller type */
+  const titleSize = minimal ? 52 : 58;
+  if(state.layout===2){
+    ctx.fillStyle = pal.ink; ctx.fillRect(inner, topY+56, W-inner*2, 92);
+    ctx.fillStyle = gold; ctx.fillRect(inner, topY+56, W-inner*2, 2.5);
+    ctx.fillStyle = gold; ctx.fillRect(inner, topY+145.5, W-inner*2, 2.5);
+    ctx.fillStyle = gold; ctx.font = "800 "+titleSize+"px "+fnt.title; ctx.textAlign=align;
+    ctx.fillText(cat.title.toUpperCase(), tx, topY+118);
+  } else {
+    ctx.fillStyle = pal.ink; ctx.font = "800 "+titleSize+"px "+fnt.title; ctx.textAlign=align;
+    ctx.fillText(cat.title.toUpperCase(), tx, topY+112);
+    /* divider flourish under the title (the banner is the ornament in Banner Header) */
+    const dw = Math.min(300, (W-inner*2)*0.28);
+    if(left) drawDivider(ctx, tx+dw, topY+140, dw, pal);
+    else drawDivider(ctx, cx, topY+140, dw, pal);
+  }
+  /* presented to — letterspaced small caps */
+  ctx.save(); ctx.globalAlpha = 0.62; ctx.fillStyle = pal.ink;
+  ctx.font = "700 19px 'Poppins', Arial, sans-serif"; ctx.textAlign=align;
+  fillTextSpaced(ctx, "PROUDLY PRESENTED TO", tx, topY+172, 4, align);
+  ctx.restore();
+  /* recipient — larger display name with a gold flourish underline */
   const name = els.name.value.trim() || "Recipient Name";
-  ctx.fillStyle = pal.accent; ctx.font = "64px "+fnt.name_font; ctx.textAlign=align;
-  ctx.fillText(name, tx, topY+238);
-  ctx.strokeStyle = pal.accent; ctx.lineWidth=2;
+  const nameSize = minimal ? 60 : 68;
+  ctx.fillStyle = pal.accent; ctx.font = nameSize+"px "+fnt.name_font; ctx.textAlign=align;
+  ctx.fillText(name, tx, topY+242);
   const nw = Math.min(ctx.measureText(name).width+60, W-inner*2);
+  ctx.save(); ctx.strokeStyle = gold; ctx.lineWidth=1.6;
   ctx.beginPath();
-  if(left){ ctx.moveTo(tx, topY+258); ctx.lineTo(tx+nw, topY+258); } else { ctx.moveTo(cx-nw/2, topY+258); ctx.lineTo(cx+nw/2, topY+258); }
+  if(left){ ctx.moveTo(tx, topY+262); ctx.lineTo(tx+nw, topY+262); } else { ctx.moveTo(cx-nw/2, topY+262); ctx.lineTo(cx+nw/2, topY+262); }
   ctx.stroke();
+  drawDiamond(ctx, left? tx+nw/2 : cx, topY+262, 6, gold);
+  ctx.restore();
   /* position / rank ribbon (a bulk row's own position overrides the shared one) */
   const posText = (ovr && ovr.position !== undefined) ? ovr.position : uiPositionText();
-  let by = topY+306;
+  let by = topY+310;
   if(posText){
-    drawPositionPill(ctx, tx, topY+274, align, posText, pal);
-    by = topY+338;
+    drawPositionPill(ctx, tx, topY+280, align, posText, pal);
+    by = topY+344;
   }
   /* event */
   const ev = els.event.value.trim();
@@ -668,36 +750,109 @@ function drawLogoPlaceholders(ctx,W,topY,pal){
   ctx.restore();
 }
 function drawSeal(ctx, x, y, pal, cat){
+  const gold = pal.gold||pal.accent;
   ctx.save();
-  ctx.beginPath(); ctx.arc(x,y,46,0,7); ctx.fillStyle=pal.accent; ctx.fill();
-  ctx.beginPath(); ctx.arc(x,y,38,0,7); ctx.fillStyle=pal.bg; ctx.fill();
-  ctx.beginPath(); ctx.arc(x,y,34,0,7); ctx.fillStyle=pal.accent; ctx.fill();
-  ctx.fillStyle="#fff"; ctx.font="26px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText("\u2605", x, y+1); ctx.restore(); ctx.textBaseline="alphabetic";
+  /* hairline outer ring */
+  ctx.beginPath(); ctx.arc(x,y,56,0,7); ctx.strokeStyle=gold; ctx.lineWidth=1.2; ctx.stroke();
+  /* scalloped rosette edge */
+  ctx.fillStyle=gold;
+  for(let i=0;i<24;i++){ const a=i/24*Math.PI*2;
+    ctx.beginPath(); ctx.arc(x+Math.cos(a)*46, y+Math.sin(a)*46, 6.5, 0, 7); ctx.fill(); }
+  /* main disc + inner rings */
+  ctx.beginPath(); ctx.arc(x,y,44,0,7); ctx.fillStyle=gold; ctx.fill();
+  ctx.beginPath(); ctx.arc(x,y,37,0,7); ctx.fillStyle=pal.bg; ctx.fill();
+  ctx.beginPath(); ctx.arc(x,y,33,0,7); ctx.strokeStyle=gold; ctx.lineWidth=1.4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,29,0,7); ctx.fillStyle=gold; ctx.fill();
+  /* star + tiny dot ring */
+  ctx.fillStyle="#fff"; ctx.font="24px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("\u2605", x, y+1);
+  ctx.fillStyle=gold;
+  for(let i=0;i<8;i++){ const a=i/8*Math.PI*2+Math.PI/8;
+    ctx.beginPath(); ctx.arc(x+Math.cos(a)*40.5, y+Math.sin(a)*40.5, 1.6, 0, 7); ctx.fill(); }
+  ctx.restore(); ctx.textBaseline="alphabetic";
 }
 function drawFrame(ctx,W,H,pal){
-  const a = pal.accent, ink = pal.ink;
-  if(state.frame===0){ ctx.strokeStyle=a; ctx.lineWidth=5; ctx.strokeRect(26,26,W-52,H-52);
-    ctx.lineWidth=1.6; ctx.strokeRect(40,40,W-80,H-80); }
-  else if(state.frame===1){ ctx.strokeStyle=ink; ctx.lineWidth=2.4; ctx.strokeRect(30,30,W-60,H-60);
-    ctx.strokeStyle=a; ctx.lineWidth=3;
-    [[30,30,1,1],[W-30,30,-1,1],[30,H-30,1,-1],[W-30,H-30,-1,-1]].forEach(([x,y,sx,sy])=>{
-      ctx.beginPath(); ctx.moveTo(x+64*sx,y); ctx.quadraticCurveTo(x,y,x,y+64*sy); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x+44*sx,y+44*sy,5,0,7); ctx.fillStyle=a; ctx.fill(); }); }
-  else if(state.frame===2){ ctx.strokeStyle=ink; ctx.lineWidth=2; ctx.strokeRect(34,34,W-68,H-68); }
-  else if(state.frame===3){ ctx.strokeStyle=a; ctx.lineWidth=3; ctx.strokeRect(28,28,W-56,H-56);
-    ctx.fillStyle=a;
-    for(let i=0;i<9;i++){ const t=i/8, x=60+t*(W-120);
-      ctx.beginPath(); ctx.ellipse(x,28,11,5,-0.5,0,7); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x,H-28,11,5,0.5,0,7); ctx.fill(); } }
-  else if(state.frame===4){ ctx.strokeStyle=a; ctx.lineWidth=2.6;
+  const g = pal.gold||pal.accent, ink = pal.ink;
+  if(state.frame===0){ /* Triple Gold Rule — outer gold, ink hairline, inner gold, corner diamonds */
+    ctx.strokeStyle=g; ctx.lineWidth=4.5; ctx.strokeRect(24,24,W-48,H-48);
+    ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.strokeRect(36,36,W-72,H-72);
+    ctx.strokeStyle=g; ctx.lineWidth=1.6; ctx.strokeRect(46,46,W-92,H-92);
+    [[46,46],[W-46,46],[46,H-46],[W-46,H-46]].forEach(([x,y])=>drawDiamond(ctx,x,y,7,g));
+    drawDiamond(ctx,W/2,46,5,g); drawDiamond(ctx,W/2,H-46,5,g);
+  }
+  else if(state.frame===1){ /* Ornamental Corners — double rule + scroll rosettes at each corner */
+    ctx.strokeStyle=ink; ctx.lineWidth=2.2; ctx.strokeRect(30,30,W-60,H-60);
+    ctx.strokeStyle=g; ctx.lineWidth=1.4; ctx.strokeRect(44,44,W-88,H-88);
+    [[44,44,1,1],[W-44,44,-1,1],[44,H-44,1,-1],[W-44,H-44,-1,-1]].forEach(([x,y,sx,sy])=>{
+      ctx.strokeStyle=g; ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.moveTo(x+72*sx,y); ctx.quadraticCurveTo(x+26*sx,y+8*sy,x+26*sx,y+34*sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x,y+72*sy); ctx.quadraticCurveTo(x+8*sx,y+26*sy,x+34*sx,y+26*sy); ctx.stroke();
+      /* rosette: ring + petals */
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(x+30*sx,y+30*sy,9,0,7); ctx.fill();
+      ctx.fillStyle=pal.bg;
+      ctx.beginPath(); ctx.arc(x+30*sx,y+30*sy,5.5,0,7); ctx.fill();
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(x+30*sx,y+30*sy,2.6,0,7); ctx.fill();
+      drawDiamond(ctx,x+58*sx,y+58*sy,4,g);
+    });
+  }
+  else if(state.frame===2){ /* Classic Double Rule — ink + gold with corner diamonds */
+    ctx.strokeStyle=ink; ctx.lineWidth=2.6; ctx.strokeRect(32,32,W-64,H-64);
+    ctx.strokeStyle=g; ctx.lineWidth=1.3; ctx.strokeRect(46,46,W-92,H-92);
+    [[46,46],[W-46,46],[46,H-46],[W-46,H-46]].forEach(([x,y])=>drawDiamond(ctx,x,y,6.5,g));
+    drawDiamond(ctx,W/2,46,4.5,g); drawDiamond(ctx,W/2,H-46,4.5,g);
+    drawDiamond(ctx,46,H/2,4.5,g); drawDiamond(ctx,W-46,H/2,4.5,g);
+  }
+  else if(state.frame===3){ /* Laurel Wreath — double gold rule + laurel leaves top & bottom */
+    ctx.strokeStyle=g; ctx.lineWidth=3; ctx.strokeRect(28,28,W-56,H-56);
+    ctx.strokeStyle=g; ctx.lineWidth=1.2; ctx.strokeRect(42,42,W-84,H-84);
+    ctx.fillStyle=g;
+    const n=11;
+    for(let i=0;i<n;i++){ const t=i/(n-1), x=110+t*(W-220);
+      ctx.beginPath(); ctx.ellipse(x,28,13,5.5,-0.45+0.9*t,0,7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x,H-28,13,5.5,0.45-0.9*t,0,7); ctx.fill();
+      if(i<n-1){ ctx.beginPath(); ctx.arc(x+((W-220)/(n-1))/2,28,2.4,0,7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x+((W-220)/(n-1))/2,H-28,2.4,0,7); ctx.fill(); } }
+  }
+  else if(state.frame===4){ /* Art Deco Diamond — diamond outline, inner rect, corner fans */
+    ctx.strokeStyle=g; ctx.lineWidth=2.6;
     ctx.beginPath();
-    ctx.moveTo(W/2,24); ctx.lineTo(W-24,H/2); ctx.lineTo(W/2,H-24); ctx.lineTo(24,H/2); ctx.closePath(); ctx.stroke();
-    ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.strokeRect(52,52,W-104,H-104); }
-  else { ctx.strokeStyle=ink; ctx.lineWidth=2.2; ctx.strokeRect(30,30,W-60,H-60);
-    ctx.fillStyle=a; ctx.beginPath();
-    ctx.moveTo(30,H-30); ctx.quadraticCurveTo(W*0.3,H-104,W*0.52,H-30);
-    ctx.quadraticCurveTo(W*0.74,H+44,W-30,H-30); ctx.closePath(); ctx.fill(); }
+    ctx.moveTo(W/2,26); ctx.lineTo(W-26,H/2); ctx.lineTo(W/2,H-26); ctx.lineTo(26,H/2); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.strokeRect(56,56,W-112,H-112);
+    ctx.strokeStyle=g; ctx.lineWidth=1.6; ctx.strokeRect(68,68,W-136,H-136);
+    /* corner fans: three short rays at each corner of the inner rect, pointing inward */
+    [[68,68,45],[W-68,68,135],[68,H-68,-45],[W-68,H-68,225]].forEach(([x,y,base])=>{
+      ctx.strokeStyle=g; ctx.lineWidth=1.8;
+      [-28,0,28].forEach(a=>{
+        const rad=(base+a)*Math.PI/180;
+        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(rad)*26, y+Math.sin(rad)*26); ctx.stroke();
+      });
+      drawDiamond(ctx,x,y,5,g);
+    });
+    drawDiamond(ctx,W/2,68,5,g); drawDiamond(ctx,W/2,H-68,5,g);
+  }
+  else { /* Ribbon & Scroll — ink rule, gold ribbon flourish along the bottom, corner scrolls */
+    ctx.strokeStyle=ink; ctx.lineWidth=2.2; ctx.strokeRect(30,30,W-60,H-60);
+    ctx.strokeStyle=g; ctx.lineWidth=1.4; ctx.strokeRect(44,44,W-88,H-88);
+    /* bottom ribbon: flowing gold band with folded ends */
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.moveTo(44,H-44);
+    ctx.quadraticCurveTo(W*0.30,H-118,W*0.52,H-44);
+    ctx.quadraticCurveTo(W*0.74,H+30,W-44,H-44);
+    ctx.lineTo(W-44,H-58);
+    ctx.quadraticCurveTo(W*0.74,H+8,W*0.52,H-58);
+    ctx.quadraticCurveTo(W*0.30,H-96,44,H-58);
+    ctx.closePath(); ctx.fill();
+    drawDiamond(ctx,W/2,H-58,5.5,pal.bg);
+    /* corner scrolls */
+    [[44,44,1,1],[W-44,44,-1,1]].forEach(([x,y,sx,sy])=>{
+      ctx.strokeStyle=g; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(x+56*sx,y); ctx.quadraticCurveTo(x,y,x,y+56*sy); ctx.stroke();
+      drawDiamond(ctx,x+40*sx,y+40*sy,4,g);
+    });
+  }
 }
 
 /* ============ UI WIRING ============ */
