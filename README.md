@@ -31,7 +31,7 @@ The whole application is one self-contained page, `index.html`, plus `vercel.jso
 
 ## How to Run It
 
-There is no build step. Open `index.html` in a browser, or serve the folder with any static server:
+There is no build step and nothing to install. Open `index.html` in a browser, or serve the folder with any static server (the `npx` command below requires Node.js):
 
 ```bash
 npx serve .
