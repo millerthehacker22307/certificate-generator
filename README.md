@@ -29,6 +29,10 @@ Everything runs in the browser, in a single `index.html` page. The user chooses 
 
 The whole application is one self-contained page, `index.html`, plus `vercel.json` for deployment. There is no build step, no server and no database: the design engine, logo and signature handling, background-removal, live preview, PNG/PDF export, bulk import (Excel/CSV, OCR and pasted lists), the review table and ZIP generation all run as client-side JavaScript in the browser. EmailJS settings, when the organiser chooses to use them, are stored only in the browser's localStorage. Because there is no server, the files in the repository are exactly the files that are deployed.
 
+## Privacy
+
+Recipient names, uploaded logos, background images and signature photos are processed locally in the browser and are never uploaded to a server. The only exception is optional bulk email: if the organiser configures their own EmailJS account, the generated certificate image and the recipient's email address are sent through EmailJS to deliver that email. Without EmailJS configured, nothing leaves the device except the files the user downloads.
+
 ## How to Run It
 
 There is no build step and nothing to install. Open `index.html` in a browser, or serve the folder with any static server (the `npx` command below requires Node.js):
