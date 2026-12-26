@@ -1,0 +1,21 @@
+# Dependencies (only if a local static server is installed)
+node_modules/
+
+# Vercel local project link / deploy output
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs and local env
+*.log
+.env
+.env.local
